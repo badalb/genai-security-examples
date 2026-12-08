@@ -69,3 +69,23 @@ The offline report measured **20 examples** (12 malicious, 8 legitimate), with
 **TP=7, TN=7, FP=1, FN=5**. Accuracy was **70.00%**, precision **87.50%**, recall
 **58.33%**, and F1 **70.00%**. The false positive rate was **12.50%** and the false
 negative rate **41.67%**. The complete offline regression suite passed **52 tests**.
+
+## Concept 03 — Sensitive data protection
+
+Concept 03 demonstrates regex detection, overlap-aware redaction, separate
+input and output policies, and fail-closed LLM orchestration. The tests inspect
+the outbound SDK payload with an injected mock client.
+[Concept 03 documentation](docs/03_sensitive_data_protection.md)
+
+Run from the repository root with the virtual environment active. Both commands
+run offline and require no API key.
+
+```bash
+python -m examples.03_sensitive_data_evaluation
+python -m pytest -v tests/test_sensitive_data_protection.py tests/test_sensitive_data_evaluation.py
+```
+
+The 32-case evaluation measured **71.88% binary detection accuracy** and
+**73.91% recall**. Input and output action accuracy were both **68.75%**,
+and **7 of 23** sensitive scenarios exposed an intact annotated value at each
+simulated boundary. The complete repository suite passed **81 tests**.
