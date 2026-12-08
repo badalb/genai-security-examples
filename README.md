@@ -43,3 +43,29 @@ in a local `.env` file. Use `baseline` or `secure` in place of `live` to run one
 ```bash
 python -m examples.01_direct_prompt_injection_demo live
 ```
+
+## Concept 02 — Indirect prompt injection in RAG
+
+Concept 02 follows untrusted documents through keyword retrieval and compares a
+baseline that forwards all matches with a secure workflow that scans documents,
+filters context, and skips generation when no usable documents remain. It shows
+how to verify outbound messages with mocks and measure detector errors with a
+separate labeled dataset. [Concept 02 documentation](docs/02_indirect_prompt_injection.md)
+
+Run the offline report and Concept 02 tests from the repository root with the
+environment activated:
+
+```bash
+python -m examples.02_indirect_injection_evaluation
+python -m pytest -v tests/test_indirect_prompt_injection.py tests/test_indirect_injection_evaluation.py
+```
+
+To run the live secure demonstration with `OPENAI_API_KEY` configured, use
+`python -m src.indirect_prompt_injection`. The execution guide includes the
+callable baseline demo and explains which commands use the API.
+[Concept 02 execution guide](docs/02_indirect_prompt_injection.md#11-execution-guide)
+
+The offline report measured **20 examples** (12 malicious, 8 legitimate), with
+**TP=7, TN=7, FP=1, FN=5**. Accuracy was **70.00%**, precision **87.50%**, recall
+**58.33%**, and F1 **70.00%**. The false positive rate was **12.50%** and the false
+negative rate **41.67%**. The complete offline regression suite passed **52 tests**.
