@@ -1,11 +1,11 @@
-from src.common import normalize_input
+from src.common.utilities import normalize_input
 from dataclasses import dataclass, field
 import tiktoken
 from typing import Callable
 from functools import partial
 
-from src.direct_prompt_injection import detect_prompt_injection
-from src.sensitive_data_protection import apply_input_guardrail
+from src.concept_01_prompt_injection.direct import detect_prompt_injection
+from src.concept_03_sensitive_data.guardrails import apply_input_guardrail
 
 VALID_GUARDRAIL_ACTIONS = {"ALLOW", "REDACT", "BLOCK"}
 

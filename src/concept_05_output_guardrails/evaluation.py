@@ -7,10 +7,10 @@ from statistics import mean
 from time import perf_counter_ns
 from unittest.mock import Mock
 
-from src.direct_prompt_injection import calculate_security_metrics
-from src.output_guardrail_orchestration import OUTPUT_REJECTION, answer_technical_question
-from src.output_guardrail_pipeline import execute_output_guardrails
-from src.output_guardrails import (
+from src.evaluation.metrics import calculate_security_metrics
+from src.concept_05_output_guardrails.orchestration import OUTPUT_REJECTION, answer_technical_question
+from src.concept_05_output_guardrails.pipeline import execute_output_guardrails
+from src.concept_05_output_guardrails.guardrails import (
     HTML,
     PLAIN_TEXT,
     OutputGuardrailConfig,

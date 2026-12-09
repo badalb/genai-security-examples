@@ -5,8 +5,8 @@ import re
 from decimal import Decimal
 from functools import partial
 
-from src.input_guardrails import InputGuardrailConfig, is_valid, validate_input, validate_token_limit
-from src.output_guardrails import (
+from src.concept_04_input_guardrails.guardrails import InputGuardrailConfig, is_valid, validate_input, validate_token_limit
+from src.concept_05_output_guardrails.guardrails import (
     HTML,
     MAX_JSON_NODES,
     PLAIN_TEXT,
@@ -23,7 +23,7 @@ from src.output_guardrails import (
     validate_system_prompt_leakage,
     validate_unsafe_content,
 )
-from src.sensitive_data_protection import GuardrailResult, apply_output_guardrail
+from src.concept_03_sensitive_data.guardrails import GuardrailResult, apply_output_guardrail
 
 
 OUTPUT_REJECTION = "Response blocked by output security policy."

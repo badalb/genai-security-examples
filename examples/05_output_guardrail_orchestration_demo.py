@@ -2,8 +2,8 @@
 
 from unittest.mock import Mock
 
-from src.output_guardrail_orchestration import answer_technical_question
-from src.output_guardrails import PLAIN_TEXT, OutputGuardrailConfig
+from src.concept_05_output_guardrails.orchestration import answer_technical_question
+from src.concept_05_output_guardrails.guardrails import PLAIN_TEXT, OutputGuardrailConfig
 
 
 def main():

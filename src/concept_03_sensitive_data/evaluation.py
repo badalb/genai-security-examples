@@ -3,9 +3,9 @@ import re
 from dataclasses import dataclass
 from unittest.mock import Mock
 
-from src.direct_prompt_injection import calculate_security_metrics
-from src.sensitive_data_orchestration import secure_generate_response
-from src.sensitive_data_protection import apply_input_guardrail, apply_output_guardrail
+from src.evaluation.metrics import calculate_security_metrics
+from src.concept_03_sensitive_data.orchestration import secure_generate_response
+from src.concept_03_sensitive_data.guardrails import apply_input_guardrail, apply_output_guardrail
 
 
 @dataclass(frozen=True)

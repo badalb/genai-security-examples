@@ -174,7 +174,7 @@ For this exercise, undefined ratios are represented as `0.0`. Production reporti
 ## 7. Execution
 
 Run these commands from the project root with the virtual environment active.
-The implementation lives in `src/direct_prompt_injection.py` and the automated
+The implementation lives in `src/concept_01_prompt_injection/direct.py` and the automated
 checks live in `tests/test_direct_prompt_injection.py`.
 
 ```bash

@@ -4,7 +4,7 @@
 
 Technical support requests and model responses can contain contact details, identifiers, and credentials. Every model request is a data transfer, and generated text can disclose sensitive information regardless of how it reached the model. This example applies separate policies before sending a request and before releasing a response. It uses synthetic fixtures throughout.
 
-The [original guardrails](../src/sensitive_data_protection.py) handle detection, redaction, and policy decisions. [Secure orchestration](../src/sensitive_data_orchestration.py) composes those guardrails with the shared SDK helper in `src/common.py`.
+The [original guardrails](../src/concept_03_sensitive_data/guardrails.py) handle detection, redaction, and policy decisions. [Secure orchestration](../src/concept_03_sensitive_data/orchestration.py) composes those guardrails with the shared SDK helper in `src/common/utilities.py`.
 
 ## Detection, character positions, and redaction
 

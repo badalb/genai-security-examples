@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 import pytest
 
-from src import output_guardrail_pipeline as pipeline
-from src.output_guardrails import HTML, PLAIN_TEXT, GuardrailCheckResult, OutputGuardrailConfig
+from src.concept_05_output_guardrails import pipeline as pipeline
+from src.concept_05_output_guardrails.guardrails import HTML, PLAIN_TEXT, GuardrailCheckResult, OutputGuardrailConfig
 
 
 def structured(answer, recommendations=()):

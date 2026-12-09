@@ -2,8 +2,8 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from src import input_guardrail_orchestration as app
-from src import input_guardrails as core
+from src.concept_04_input_guardrails import orchestration as app
+from src.concept_04_input_guardrails import guardrails as core
 
 
 def check(name, action, sanitized, reason="Fixture decision."):

@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-from src import output_guardrails as guardrails
+from src.concept_05_output_guardrails import guardrails as guardrails
 
 
 BLOCK_REASON = "Potentially unsafe executable content detected."

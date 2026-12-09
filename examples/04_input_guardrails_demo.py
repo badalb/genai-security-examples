@@ -1,8 +1,8 @@
 import argparse
 from unittest.mock import Mock
 
-from src.common import create_client
-from src.input_guardrail_orchestration import answer_technical_question
+from src.common.utilities import create_client
+from src.concept_04_input_guardrails.orchestration import answer_technical_question
 
 
 def main():

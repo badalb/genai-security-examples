@@ -1,4 +1,4 @@
-from src.output_guardrail_evaluation import GOLDEN_DATASET, evaluate, evaluate_mocked_application, summarize
+from src.concept_05_output_guardrails.evaluation import GOLDEN_DATASET, evaluate, evaluate_mocked_application, summarize
 
 
 def test_golden_dataset_has_unique_ids_and_independent_sanitization_expectations():

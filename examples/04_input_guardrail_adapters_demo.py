@@ -1,4 +1,4 @@
-from src.input_guardrails import validate_prompt_injection, validate_sensitive_data
+from src.concept_04_input_guardrails.guardrails import validate_prompt_injection, validate_sensitive_data
 
 
 def main():

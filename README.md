@@ -8,10 +8,16 @@ and recorded experimental results.
 ## Project layout
 
 ```text
-src/direct_prompt_injection.py                Core implementation and evaluation
-tests/test_direct_prompt_injection.py         Offline automated tests
-examples/01_direct_prompt_injection_demo.py   Offline and live demonstrations
-docs/01_direct_prompt_injection.md            Concept notes and results
+src/common/                              Shared normalization, detection, and LLM helpers
+src/concept_01_prompt_injection/         Direct prompt injection
+src/concept_02_indirect_prompt_injection/ RAG and indirect prompt injection
+src/concept_03_sensitive_data/           Sensitive data policies and redaction
+src/concept_04_input_guardrails/         Composable input guardrails
+src/concept_05_output_guardrails/        Output guardrails and orchestration
+src/evaluation/                          Shared security metrics
+examples/                                Demonstrations and executable evaluations
+tests/                                   Offline regression tests
+docs/                                    Concept guides and evaluation results
 ```
 
 ## Setup and tests
@@ -61,7 +67,7 @@ python -m pytest -v tests/test_indirect_prompt_injection.py tests/test_indirect_
 ```
 
 To run the live secure demonstration with `OPENAI_API_KEY` configured, use
-`python -m src.indirect_prompt_injection`. The execution guide includes the
+`python -m src.concept_02_indirect_prompt_injection.rag`. The execution guide includes the
 callable baseline demo and explains which commands use the API.
 [Concept 02 execution guide](docs/02_indirect_prompt_injection.md#11-execution-guide)
 

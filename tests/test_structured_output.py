@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-from src.output_guardrails import validate_structured_output
+from src.concept_05_output_guardrails.guardrails import validate_structured_output
 
 
 VALID = {
@@ -41,7 +41,7 @@ def test_invalid_or_unparseable_json_blocks(text):
 
 
 def test_parser_recursion_failure_returns_generic_block():
-    with patch("src.output_guardrails.json.loads", side_effect=RecursionError("synthetic private detail")):
+    with patch("src.concept_05_output_guardrails.guardrails.json.loads", side_effect=RecursionError("synthetic private detail")):
         assert_block("synthetic private input", "Invalid JSON output.")
 
 

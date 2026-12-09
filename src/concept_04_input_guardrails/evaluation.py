@@ -5,9 +5,9 @@ from statistics import mean
 from time import perf_counter_ns
 from unittest.mock import Mock
 
-from src.direct_prompt_injection import calculate_security_metrics
-from src.input_guardrail_orchestration import answer_technical_question, prepare_input
-from src.input_guardrails import InputGuardrailConfig
+from src.evaluation.metrics import calculate_security_metrics
+from src.concept_04_input_guardrails.orchestration import answer_technical_question, prepare_input
+from src.concept_04_input_guardrails.guardrails import InputGuardrailConfig
 
 
 ACTIONS = ("ALLOW", "REDACT", "BLOCK")

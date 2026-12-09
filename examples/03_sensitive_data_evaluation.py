@@ -1,4 +1,4 @@
-from src.sensitive_data_evaluation import GOLDEN_DATASET, evaluate_example, summarize
+from src.concept_03_sensitive_data.evaluation import GOLDEN_DATASET, evaluate_example, summarize
 
 
 def print_summary(label, observations):

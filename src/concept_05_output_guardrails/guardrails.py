@@ -7,8 +7,8 @@ import re
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 
-from src.common import normalize_input
-from src.input_guardrails import (
+from src.common.utilities import normalize_input
+from src.concept_04_input_guardrails.guardrails import (
     Guardrail,
     GuardrailAuditEntry,
     GuardrailCheckResult,

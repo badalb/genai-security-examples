@@ -2,7 +2,7 @@
 
 from html import escape
 
-from src.output_guardrails import HTML, PLAIN_TEXT, validate_unsafe_content
+from src.concept_05_output_guardrails.guardrails import HTML, PLAIN_TEXT, validate_unsafe_content
 
 
 def main():

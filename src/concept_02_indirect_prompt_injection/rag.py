@@ -1,4 +1,4 @@
-from src.common import normalize_input, generate_response, create_client, detect_prompt_injection, DetectionResult
+from src.common.utilities import normalize_input, generate_response, create_client, detect_prompt_injection, DetectionResult
 from dataclasses import dataclass, field
 
 from openai import OpenAI

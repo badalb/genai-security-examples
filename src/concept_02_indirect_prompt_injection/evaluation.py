@@ -1,8 +1,8 @@
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from src.direct_prompt_injection import calculate_security_metrics
-from src.indirect_prompt_injection import Document, DocumentSecurityResult, scan_document
+from src.evaluation.metrics import calculate_security_metrics
+from src.concept_02_indirect_prompt_injection.rag import Document, DocumentSecurityResult, scan_document
 
 
 @dataclass

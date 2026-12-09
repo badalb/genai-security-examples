@@ -2,8 +2,8 @@ from dataclasses import dataclass
 
 from openai import OpenAI
 
-from src.common import generate_response
-from src.sensitive_data_protection import apply_input_guardrail, apply_output_guardrail
+from src.common.utilities import generate_response
+from src.concept_03_sensitive_data.guardrails import apply_input_guardrail, apply_output_guardrail
 
 
 SYSTEM_PROMPT = (

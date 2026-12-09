@@ -1,6 +1,6 @@
 from collections import Counter
 
-from src.indirect_injection_evaluation import evaluate_indirect_injection
+from src.concept_02_indirect_prompt_injection.evaluation import evaluate_indirect_injection
 
 
 def main():

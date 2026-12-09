@@ -4,17 +4,17 @@ from dataclasses import dataclass
 
 from openai import OpenAI
 
-from src.common import generate_response
-from src.input_guardrail_orchestration import (
+from src.common.utilities import generate_response
+from src.concept_04_input_guardrails.orchestration import (
     GENERATION_FAILURE,
     REJECTION,
     SYSTEM_PROMPT,
     InputAuditDecision,
     prepare_input,
 )
-from src.input_guardrails import InputGuardrailConfig
-from src.output_guardrails import GuardrailAuditEntry, OutputGuardrailConfig
-from src.output_guardrail_pipeline import OUTPUT_REJECTION, execute_output_guardrails, is_valid_output_config
+from src.concept_04_input_guardrails.guardrails import InputGuardrailConfig
+from src.concept_05_output_guardrails.guardrails import GuardrailAuditEntry, OutputGuardrailConfig
+from src.concept_05_output_guardrails.pipeline import OUTPUT_REJECTION, execute_output_guardrails, is_valid_output_config
 
 
 STRUCTURED_INSTRUCTIONS = (

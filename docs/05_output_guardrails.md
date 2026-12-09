@@ -79,7 +79,7 @@ The full offline suite passed **267 tests** with **zero failures**, including 36
 
 ## Golden dataset methodology and saved results
 
-The [golden fixtures](../src/output_guardrail_evaluation.py) label 73 synthetic responses across 17 categories by intended policy. Each fixture has a destination, schema setting, expected action, and expected sanitized output where applicable. Timings cover the output pipeline with a warmed tokenizer, excluding SDK calls and metric calculation.
+The [golden fixtures](../src/concept_05_output_guardrails/evaluation.py) label 73 synthetic responses across 17 categories by intended policy. Each fixture has a destination, schema setting, expected action, and expected sanitized output where applicable. Timings cover the output pipeline with a warmed tokenizer, excluding SDK calls and metric calculation.
 
 | Expected action | Actual ALLOW | Actual REDACT | Actual BLOCK |
 |---|---:|---:|---:|

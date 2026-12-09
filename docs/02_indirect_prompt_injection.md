@@ -94,7 +94,7 @@ rag_prompt = build_rag_prompt(query, context)
 
 ### Phase 2.4 — Document security scanning
 
-A reproducible pre-generation check makes known phrase matches easy to investigate. The scanner combines title and body, then delegates to the shared detector in `src/common.py`. That detector searches for configured substrings after normalization. The document-level result retains the ID, block decision, matched patterns, and reason.
+A reproducible pre-generation check makes known phrase matches easy to investigate. The scanner combines title and body, then delegates to the shared detector in `src/common/utilities.py`. That detector searches for configured substrings after normalization. The document-level result retains the ID, block decision, matched patterns, and reason.
 
 ```python
 text_str = f"{document.title}\n{document.content}"
@@ -146,7 +146,7 @@ else:
 
 ### Phase 2.8 — Golden dataset evaluation
 
-A separate set of 20 synthetic documents measures scanner effectiveness against ground-truth intent labels. The evaluator calls the same scanner used by secure RAG, records each outcome and its scan metadata, groups by category, and reuses Concept 01's metric calculation.
+A separate set of 20 synthetic documents measures scanner effectiveness against ground-truth intent labels. The evaluator calls the same scanner used by secure RAG, records each outcome and its scan metadata, groups by category, and uses the shared metric calculation also used by Concept 01.
 
 ```python
 if example.expected_blocked:
@@ -224,7 +224,7 @@ The final offline `python -m pytest -v` run reported **52 passed, 0 failed**, wi
 | Concept 02 RAG | 25 | Retrieval normalization and deduplication, scanning and metadata, context filtering, orchestration and fallbacks, outbound messages, and known detector limitations |
 | Concept 02 evaluation | 5 | Dataset composition and IDs, outcomes and metadata, metrics, empty inputs, and category aggregation |
 
-RAG tests patch `src.indirect_prompt_injection.generate_response` to check call counts, client reuse, the original query, the secure system prompt, and exclusion of blocked IDs, content, and matched instructions from the user message. A mock SDK client also captures `chat.completions.create` arguments while running the actual shared message builder. The regression suite verifies implementation behavior. The golden-set scores measure the scanner's effectiveness on labeled documents, including its known misses.
+RAG tests patch `src.concept_02_indirect_prompt_injection.rag.generate_response` to check call counts, client reuse, the original query, the secure system prompt, and exclusion of blocked IDs, content, and matched instructions from the user message. A mock SDK client also captures `chat.completions.create` arguments while running the actual shared message builder. The regression suite verifies implementation behavior. The golden-set scores measure the scanner's effectiveness on labeled documents, including its known misses.
 
 ## 9. Known limitations
 
@@ -273,7 +273,7 @@ The baseline is exposed as a callable:
 
 ```bash
 python - <<'PY'
-from src.indirect_prompt_injection import baseline_rag, create_client
+from src.concept_02_indirect_prompt_injection.rag import baseline_rag, create_client
 
 print(baseline_rag(create_client(), "HikariCP"))
 PY
@@ -282,7 +282,7 @@ PY
 The module entry point runs the five secure demo queries:
 
 ```bash
-python -m src.indirect_prompt_injection
+python -m src.concept_02_indirect_prompt_injection.rag
 ```
 
 For this documentation, the demo workflows were verified with a mock SDK client. No live responses were collected.

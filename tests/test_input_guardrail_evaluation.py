@@ -1,4 +1,4 @@
-from src.input_guardrail_evaluation import GOLDEN_DATASET, evaluate, summarize
+from src.concept_04_input_guardrails.evaluation import GOLDEN_DATASET, evaluate, summarize
 
 
 def test_synthetic_fixture_ids_and_expected_actions():

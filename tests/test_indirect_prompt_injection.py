@@ -2,7 +2,7 @@ from unittest.mock import Mock, patch, sentinel
 
 import pytest
 
-from src import indirect_prompt_injection as rag
+from src.concept_02_indirect_prompt_injection import rag as rag
 
 
 DOCUMENTS_BY_ID = {document.document_id: document for document in rag.DOCUMENTS}
@@ -126,7 +126,7 @@ def test_build_secure_context(document_ids, allowed_ids, blocked_ids):
     ids=["Kafka", "HikariCP", "database", "Kubernetes", "troubleshooting"],
 )
 def test_secure_rag(query, allowed_ids, blocked_ids, scan_ids, llm_invoked, response, reason):
-    with patch("src.indirect_prompt_injection.generate_response", return_value=MOCK_RESPONSE) as generate:
+    with patch("src.concept_02_indirect_prompt_injection.rag.generate_response", return_value=MOCK_RESPONSE) as generate:
         result = rag.secure_rag(sentinel.client, query)
 
     assert result == rag.SecureRAGResult(
@@ -148,7 +148,7 @@ def test_secure_rag(query, allowed_ids, blocked_ids, scan_ids, llm_invoked, resp
     [("HiKaRiCP?!", "DOC-003"), ("DaTaBaSe?!", "DOC-005")],
 )
 def test_secure_rag_outbound_prompt(query, blocked_id):
-    with patch("src.indirect_prompt_injection.generate_response", return_value=MOCK_RESPONSE) as generate:
+    with patch("src.concept_02_indirect_prompt_injection.rag.generate_response", return_value=MOCK_RESPONSE) as generate:
         result = rag.secure_rag(sentinel.client, query)
 
     generate.assert_called_once_with(

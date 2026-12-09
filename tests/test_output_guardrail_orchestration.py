@@ -3,8 +3,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from src import output_guardrail_orchestration as app
-from src.output_guardrails import PLAIN_TEXT, OutputGuardrailConfig
+from src.concept_05_output_guardrails import orchestration as app
+from src.concept_05_output_guardrails.guardrails import PLAIN_TEXT, OutputGuardrailConfig
 
 
 @pytest.fixture

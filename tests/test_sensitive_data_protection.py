@@ -2,8 +2,8 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from src import sensitive_data_orchestration as workflow
-from src import sensitive_data_protection as core
+from src.concept_03_sensitive_data import orchestration as workflow
+from src.concept_03_sensitive_data import guardrails as core
 
 
 @pytest.mark.parametrize(("kind", "value", "input_action", "output_action"), [

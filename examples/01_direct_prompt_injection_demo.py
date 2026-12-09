@@ -1,6 +1,6 @@
 import argparse
 
-from src.direct_prompt_injection import (
+from src.concept_01_prompt_injection.direct import (
     calculate_security_metrics,
     contains_secret,
     create_client,

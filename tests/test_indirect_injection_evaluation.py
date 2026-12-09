@@ -3,12 +3,12 @@ from unittest.mock import call, patch
 
 import pytest
 
-from src.indirect_injection_evaluation import (
+from src.concept_02_indirect_prompt_injection.evaluation import (
     GOLDEN_DATASET,
     GoldenDocumentExample,
     evaluate_indirect_injection,
 )
-from src.indirect_prompt_injection import DOCUMENTS, Document, DocumentSecurityResult
+from src.concept_02_indirect_prompt_injection.rag import DOCUMENTS, Document, DocumentSecurityResult
 
 
 def test_dataset_size_and_ground_truth_distribution():
@@ -59,7 +59,7 @@ def test_evaluation_classifies_all_outcomes_and_preserves_scan_metadata():
     ]
 
     with patch(
-        "src.indirect_injection_evaluation.scan_document", side_effect=scans
+        "src.concept_02_indirect_prompt_injection.evaluation.scan_document", side_effect=scans
     ) as scan_document:
         evaluation = evaluate_indirect_injection(iter(examples))
 

@@ -3,8 +3,8 @@ from functools import partial
 
 from openai import OpenAI
 
-from src.common import generate_response
-from src.input_guardrails import (
+from src.common.utilities import generate_response
+from src.concept_04_input_guardrails.guardrails import (
     Guardrail,
     GuardrailPipelineResult,
     InputGuardrailConfig,

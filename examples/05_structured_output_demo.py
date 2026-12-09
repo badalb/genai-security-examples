@@ -1,6 +1,6 @@
 import json
 
-from src.output_guardrails import validate_structured_output
+from src.concept_05_output_guardrails.guardrails import validate_structured_output
 
 
 def main():

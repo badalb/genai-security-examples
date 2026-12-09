@@ -2,8 +2,8 @@ from unittest.mock import patch
 
 import pytest
 
-from src import input_guardrails as adapters
-from src.sensitive_data_protection import GuardrailResult
+from src.concept_04_input_guardrails import guardrails as adapters
+from src.concept_03_sensitive_data.guardrails import GuardrailResult
 
 
 @pytest.mark.parametrize(("text", "action", "sanitized"), [
