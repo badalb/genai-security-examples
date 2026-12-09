@@ -161,6 +161,7 @@ def apply_output_guardrail(
 ) -> GuardrailResult:
     return apply_security_guardrail(text=text, security_policy= OUTPUT_SECURITY_POLICY)   
 
+
 if __name__ == "__main__":
 
     test_inputs = [

@@ -89,3 +89,20 @@ The 32-case evaluation measured **71.88% binary detection accuracy** and
 **73.91% recall**. Input and output action accuracy were both **68.75%**,
 and **7 of 23** sensitive scenarios exposed an intact annotated value at each
 simulated boundary. The complete repository suite passed **81 tests**.
+
+## Concept 04 — Composable input guardrails
+
+Concept 04 chains input, token, prompt injection, sensitive data, domain, and
+intent checks. The application rechecks final text size, returns safe audit
+decisions, and sends only approved user text to a technical support model.
+[Concept 04 documentation](docs/04_input_guardrails.md)
+
+```bash
+python -m examples.04_input_guardrails_demo
+python -m examples.04_input_guardrails_evaluation
+python -m pytest -v
+```
+
+The demo defaults to a mocked client. The 54-case evaluation measured **72.22%**
+action accuracy, **73.17%** blocking recall, and **22.22%** unsafe forwarding
+across all fixtures. The full regression suite passed **125 tests**.
