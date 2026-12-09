@@ -106,3 +106,24 @@ python -m pytest -v
 The demo defaults to a mocked client. The 54-case evaluation measured **72.22%**
 action accuracy, **73.17%** blocking recall, and **22.22%** unsafe forwarding
 across all fixtures. The full regression suite passed **125 tests**.
+
+## Concept 05 — Output guardrails
+
+Concept 05 validates generated text before release. It checks output size,
+optional strict JSON schemas, protected markers, prohibited text, executable
+content, and sensitive data. Structured redaction operates on decoded fields,
+and the pipeline checks transformed output again before returning it.
+[Concept 05 documentation and saved evaluation](docs/05_output_guardrails.md)
+
+```bash
+python -m examples.05_structured_output_demo
+python -m examples.05_unsafe_content_demo
+python -m examples.05_output_guardrail_orchestration_demo
+python -m examples.05_output_guardrail_evaluation
+python -m pytest -q
+```
+
+The 73-fixture offline evaluation measured **83.56% action accuracy**,
+**85.71% blocking recall**, and **12.33% unsafe forwarding** across all fixtures.
+The complete regression suite passed **267 tests**. The demos and evaluation
+require no live API calls.
