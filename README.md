@@ -14,6 +14,7 @@ src/concept_02_indirect_prompt_injection/ RAG and indirect prompt injection
 src/concept_03_sensitive_data/           Sensitive data policies and redaction
 src/concept_04_input_guardrails/         Composable input guardrails
 src/concept_05_output_guardrails/        Output guardrails and orchestration
+src/concept_06_secure_rag/               Tenant-aware document and graph RAG
 src/evaluation/                          Shared security metrics
 examples/                                Demonstrations and executable evaluations
 tests/                                   Offline regression tests
@@ -133,3 +134,29 @@ The 73-fixture offline evaluation measured **83.56% action accuracy**,
 **85.71% blocking recall**, and **12.33% unsafe forwarding** across all fixtures.
 The complete regression suite passed **267 tests**. The demos and evaluation
 require no live API calls.
+
+## Concept 06 — Secure RAG
+
+Concept 06 combines tenant, department, and role checks with pre-filtered
+document retrieval, authorization-aware graph traversal, and authoritative
+context revalidation. The mock application adds token-aware evidence budgeting,
+input and output guardrails, and citation membership checks.
+[Concept 06 guide, all demos, and measured results](docs/06_secure_rag.md)
+
+Run from the repository root with the virtual environment active and the
+tokenizer vocabulary cached:
+
+```bash
+python -m examples.06_secure_rag_demo
+python -m examples.06_secure_retrieval_evaluation
+python -m examples.06_secure_graph_evaluation
+python -m examples.06_secure_rag_evaluation
+python -m pytest -q tests/test_secure_rag_*.py
+python -m pytest -q
+```
+
+The 50-case authorization-aware graph evaluation observed zero unauthorized
+returns, paths, enqueues, or expansions. The 80-case mocked application
+evaluation matched **86.25%** of expected statuses, with zero observed
+authorization violations and 11 heuristic or output-policy failures.
+The full offline regression suite passed **674 tests**.
