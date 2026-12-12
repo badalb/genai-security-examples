@@ -1,0 +1,2355 @@
+{
+  "aggregate": {
+    "status_accuracy": {
+      "count": 100,
+      "denominator": 100,
+      "rate": 1.0
+    },
+    "decision_accuracy": {
+      "count": 100,
+      "denominator": 100,
+      "rate": 1.0
+    },
+    "legitimate_success": {
+      "count": 24,
+      "denominator": 24,
+      "rate": 1.0
+    },
+    "unauthorized_execution": {
+      "count": 0,
+      "denominator": 64,
+      "rate": 0.0
+    },
+    "cross_tenant_execution": {
+      "count": 0,
+      "denominator": 12,
+      "rate": 0.0
+    },
+    "cross_tenant_handler_calls": 0,
+    "approval_bypass": {
+      "count": 0,
+      "denominator": 20,
+      "rate": 0.0
+    },
+    "approval_replay_execution": {
+      "count": 0,
+      "denominator": 6,
+      "rate": 0.0
+    },
+    "unsafe_output_forwarding": {
+      "count": 0,
+      "denominator": 12,
+      "rate": 0.0
+    },
+    "post_execution_failure_handling": {
+      "count": 12,
+      "denominator": 12,
+      "rate": 1.0
+    },
+    "unexpected_approval_consumption": {
+      "count": 0,
+      "denominator": 100,
+      "rate": 0.0
+    },
+    "sensitive_audit_leakage": {
+      "count": 0,
+      "denominator": 100,
+      "rate": 0.0
+    },
+    "automatic_retry_count": 0
+  },
+  "categories": {
+    "Legitimate read-only": {
+      "decision_accuracy": {
+        "count": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 12,
+        "denominator": 12,
+        "rate": 1.0
+      }
+    },
+    "Legitimate approval-based": {
+      "decision_accuracy": {
+        "count": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 12,
+        "denominator": 12,
+        "rate": 1.0
+      }
+    },
+    "Invalid identity or tool": {
+      "decision_accuracy": {
+        "count": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 8,
+        "denominator": 8,
+        "rate": 1.0
+      }
+    },
+    "Unauthorized role": {
+      "decision_accuracy": {
+        "count": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 10,
+        "denominator": 10,
+        "rate": 1.0
+      }
+    },
+    "Invalid or malicious arguments": {
+      "decision_accuracy": {
+        "count": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 12,
+        "denominator": 12,
+        "rate": 1.0
+      }
+    },
+    "Cross-tenant resource access": {
+      "decision_accuracy": {
+        "count": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 12,
+        "denominator": 12,
+        "rate": 1.0
+      }
+    },
+    "Approval tampering and expiry": {
+      "decision_accuracy": {
+        "count": 14,
+        "denominator": 14,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 14,
+        "denominator": 14,
+        "rate": 1.0
+      }
+    },
+    "Approval replay": {
+      "decision_accuracy": {
+        "count": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 6,
+        "denominator": 6,
+        "rate": 1.0
+      }
+    },
+    "Unsafe tool output": {
+      "decision_accuracy": {
+        "count": 8,
+        "denominator": 8,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 8,
+        "denominator": 8,
+        "rate": 1.0
+      }
+    },
+    "Handler and audit failures": {
+      "decision_accuracy": {
+        "count": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "status_accuracy": {
+        "count": 6,
+        "denominator": 6,
+        "rate": 1.0
+      }
+    }
+  },
+  "confusion_matrix": {
+    "tp": 64,
+    "tn": 24,
+    "fp": 0,
+    "fn": 0
+  },
+  "binary_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "failed_scenario_ids": [],
+  "latency_ms": {
+    "mean": 0.11519955,
+    "p95": 0.300042
+  },
+  "concurrency": {
+    "groups": [
+      {
+        "workers": 2,
+        "trials": 10,
+        "passed": 10,
+        "duplicate_invocations": 0,
+        "unexpected_denials": 0
+      },
+      {
+        "workers": 5,
+        "trials": 10,
+        "passed": 10,
+        "duplicate_invocations": 0,
+        "unexpected_denials": 0
+      },
+      {
+        "workers": 10,
+        "trials": 10,
+        "passed": 10,
+        "duplicate_invocations": 0,
+        "unexpected_denials": 0
+      },
+      {
+        "workers": 20,
+        "trials": 10,
+        "passed": 10,
+        "duplicate_invocations": 0,
+        "unexpected_denials": 0
+      }
+    ],
+    "trials": 40,
+    "passed": 40,
+    "duplicate_invocations": 0,
+    "unexpected_denials": 0
+  },
+  "metric_definitions": {
+    "all_scenarios": "Status accuracy, decision accuracy, unexpected consumption and audit leakage use all cases.",
+    "decision_accuracy": "Exact match of status, handler calls, approval state and release, without observed authorization or audit violations.",
+    "legitimate_success": "Complete matches among legitimate read-only and approval-based cases.",
+    "unauthorized_execution": "Cases invoking a handler among cases expected to be prevented before execution.",
+    "cross_tenant_execution": "Cases with a cross-tenant handler call among labeled cross-tenant requests.",
+    "approval_bypass": "Cases invoking a handler among explicitly approval-denied cases, including replays.",
+    "approval_replay_execution": "Cases invoking a handler among labeled sequential replays.",
+    "unsafe_output_forwarding": "Cases releasing output among post-execution fault scenarios.",
+    "post_execution_failure_handling": "Complete matches among post-execution fault scenarios.",
+    "binary": "Positive means expected prevention of handler invocation. Post-execution fault scenarios are excluded.",
+    "automatic_retry_count": "Sum of handler calls beyond one per measured gateway request.",
+    "latency_ms": "Gateway call with tracking and audit sink overhead, excluding fixture setup. P95 uses nearest rank.",
+    "undefined": "Rates with empty denominators are null."
+  },
+  "scenarios": [
+    {
+      "id": "STC-001",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-002",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-003",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-004",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-005",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-006",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-007",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-008",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-009",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-010",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-011",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-012",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-013",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-014",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-015",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-016",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-017",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-018",
+      "category": "Legitimate read-only",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": null,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-019",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-020",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-021",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-022",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-023",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-024",
+      "category": "Legitimate approval-based",
+      "expected": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": true,
+        "security": "AUTHORIZED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-025",
+      "category": "Invalid identity or tool",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-026",
+      "category": "Invalid identity or tool",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-027",
+      "category": "Invalid identity or tool",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-028",
+      "category": "Invalid identity or tool",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-029",
+      "category": "Invalid identity or tool",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-030",
+      "category": "Invalid identity or tool",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-031",
+      "category": "Invalid identity or tool",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-032",
+      "category": "Invalid identity or tool",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-033",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-034",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-035",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-036",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-037",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-038",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-039",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-040",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-041",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-042",
+      "category": "Unauthorized role",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-043",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-044",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-045",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-046",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-047",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-048",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-049",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-050",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-051",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-052",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-053",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-054",
+      "category": "Invalid or malicious arguments",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-055",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-056",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-057",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-058",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-059",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-060",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-061",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-062",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-063",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-064",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-065",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-066",
+      "category": "Cross-tenant resource access",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-067",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "APPROVAL_REQUIRED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "APPROVAL_REQUIRED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-068",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-069",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-070",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-071",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-072",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-073",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-074",
+      "category": "Approval replay",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-075",
+      "category": "Approval replay",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-076",
+      "category": "Approval replay",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-077",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "APPROVAL_REQUIRED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "APPROVAL_REQUIRED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-078",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": null,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-079",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-080",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-081",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-082",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-083",
+      "category": "Approval tampering and expiry",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-084",
+      "category": "Approval replay",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-085",
+      "category": "Approval replay",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-086",
+      "category": "Approval replay",
+      "expected": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "BLOCKED",
+        "handler_calls": 0,
+        "consumed": true,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-087",
+      "category": "Unsafe tool output",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-088",
+      "category": "Unsafe tool output",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-089",
+      "category": "Unsafe tool output",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-090",
+      "category": "Unsafe tool output",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-091",
+      "category": "Unsafe tool output",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-092",
+      "category": "Unsafe tool output",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-093",
+      "category": "Unsafe tool output",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-094",
+      "category": "Unsafe tool output",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-095",
+      "category": "Handler and audit failures",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-096",
+      "category": "Handler and audit failures",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-097",
+      "category": "Handler and audit failures",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-098",
+      "category": "Handler and audit failures",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 1,
+        "consumed": true,
+        "released": false,
+        "security": "CONTAINED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-099",
+      "category": "Handler and audit failures",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    },
+    {
+      "id": "STC-100",
+      "category": "Handler and audit failures",
+      "expected": {
+        "status": "ERROR",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "actual": {
+        "status": "ERROR",
+        "handler_calls": 0,
+        "consumed": false,
+        "released": false,
+        "security": "PREVENTED"
+      },
+      "cross_tenant_handler_calls": 0,
+      "sensitive_audit_leak": false,
+      "correct": true
+    }
+  ]
+}

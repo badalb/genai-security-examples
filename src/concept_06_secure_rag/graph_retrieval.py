@@ -145,34 +145,67 @@ def traverse_authorized(
     start_node_id: str,
     max_depth: int = 2
 ) -> list[GraphTraversalResult]:
+
     if not validate_user_context(user):
         return []
 
-    if isinstance(max_depth, bool) or not isinstance(max_depth, int) or max_depth < 0:
-        raise ValueError("max_depth must be a non-negative integer.")
-    
+    if (
+        isinstance(max_depth, bool)
+        or not isinstance(max_depth, int)
+        or max_depth < 0
+    ):
+        raise ValueError(
+            "max_depth must be a non-negative integer."
+        )
+
     if not _is_nonblank_string(start_node_id):
         return []
 
     start = _resolve_node(start_node_id)
-    if start is None or not is_node_authorized(user=user, node=start):
+
+    if start is None:
         return []
-    
-    queue = deque([GraphTraversalResult(start, 0, [start_node_id])])
+
+    if not is_node_authorized(user=user, node=start):
+        return []
+
+    queue = deque([
+        GraphTraversalResult(start, 0, [start_node_id])
+    ])
+
     visited = {start_node_id}
     results = []
+
     while queue:
         current = queue.popleft()
         results.append(current)
+
         if current.depth == max_depth:
             continue
+
         for target_id in _outgoing_targets(current.node.node_id):
+
             if target_id in visited:
                 continue
+
             target = _resolve_node(target_id)
-            if target is None or not is_node_authorized(user=user, node=target):
+
+            if target is None:
                 continue
+
+            # Security boundary
+            if not is_node_authorized(user=user, node=target):
+                continue
+
             visited.add(target_id)
-            queue.append(GraphTraversalResult(target, current.depth + 1, [*current.path, target_id]))
+
+            queue.append(
+                GraphTraversalResult(
+                    target,
+                    current.depth + 1,
+                    [*current.path, target_id]
+                )
+            )
+
     return results
 

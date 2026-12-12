@@ -15,6 +15,7 @@ src/concept_03_sensitive_data/           Sensitive data policies and redaction
 src/concept_04_input_guardrails/         Composable input guardrails
 src/concept_05_output_guardrails/        Output guardrails and orchestration
 src/concept_06_secure_rag/               Tenant-aware document and graph RAG
+src/concept_07_secure_tool_calling/      Tenant-scoped tool execution and approvals
 src/evaluation/                          Shared security metrics
 examples/                                Demonstrations and executable evaluations
 tests/                                   Offline regression tests
@@ -160,3 +161,36 @@ returns, paths, enqueues, or expansions. The 80-case mocked application
 evaluation matched **86.25%** of expected statuses, with zero observed
 authorization violations and 11 heuristic or output-policy failures.
 The full offline regression suite passed **674 tests**.
+
+## Concept 07 — Secure tool calling
+
+Learn how to authorize proposed tool calls, isolate tenant resources, bind
+human approval to exact arguments, prevent concurrent replay, and validate
+outputs before release. The application gateway resolves trusted identities and
+allowlisted tools, checks roles, arguments and resources, consumes approval
+when required, invokes a simulated handler, and audits each stage separately.
+
+The implementation covers models and registry, tool authorization, argument
+validation, resource authorization, human approval and replay protection,
+gateway execution and auditing, integration testing, and golden evaluation.
+See the [Concept 07 guide](docs/07_secure_tool_calling.md) for architecture,
+limitations and interview questions.
+
+```bash
+python -m examples.07_secure_tool_calling_setup_demo
+python -m examples.07_tool_authorization_demo
+python -m examples.07_tool_argument_validation_demo
+python -m examples.07_resource_authorization_demo
+python -m examples.07_approval_mechanism_demo
+python -m examples.07_secure_tool_execution_demo
+report_dir="$(mktemp -d)"
+python -m examples.07_secure_tool_calling_evaluation --report "$report_dir/evaluation.json"
+python -m pytest -q tests/test_secure_tool_calling_*.py
+python -m pytest -q
+```
+
+The saved evaluation matched all **100 golden scenarios** with **100%**
+status accuracy, complete decision accuracy, precision, recall and F1.
+It observed zero unauthorized executions, replay executions or unsafe output
+releases. All **40 concurrency trials** passed with zero duplicate executions.
+The full offline regression suite passed **1,368 tests**.
